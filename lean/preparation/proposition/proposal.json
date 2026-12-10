@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A separable permutation is reducible if it has a cut into a nonempty prefix and a nonempty suffix such that every prefix value is smaller than every suffix value. It is irreducible if it has positive length and has no such cut.",
+      "id": "definitions-and-class-assignment",
+      "lean_fragment": "def CKZRecordPeak.HasProperDirectCut {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ cut : ℕ, 0 < cut ∧ cut < n ∧\n    ∀ i j : Fin n, i.val < cut → cut ≤ j.val → π i < π j\n\nabbrev CKZRecordPeak.Indecomposable (n : ℕ) :=\n  {π : CKZRecordPeak.Avoider n // ¬CKZRecordPeak.HasProperDirectCut π.val}\n\nabbrev CKZRecordPeak.Decomposable (n : ℕ) :=\n  {π : CKZRecordPeak.Avoider n // CKZRecordPeak.HasProperDirectCut π.val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The statistics $\\mathrm{rmax}$ and $\\mathrm{lmax}$ count entries strictly larger than every entry to their right and left, respectively. The statistics $\\mathrm{rmin}$ and $\\mathrm{lmin}$ count entries strictly smaller than every entry to their right and left, respectively.",
+      "id": "pattern-avoidance-and-records",
+      "lean_fragment": "/-- Classical pattern containment through an increasing choice of positions. -/\ndef CKZRecordPeak.Contains {k n : ℕ} (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- The pattern 2413 in zero-based encoding. -/\ndef CKZRecordPeak.pattern2413 : Equiv.Perm (Fin 4) where\n  toFun := ![1, 3, 0, 2]\n  invFun := ![2, 0, 3, 1]\n  left_inv := by decide\n  right_inv := by decide\n\n/-- The pattern 3142 in zero-based encoding. -/\ndef CKZRecordPeak.pattern3142 : Equiv.Perm (Fin 4) where\n  toFun := ![2, 0, 3, 1]\n  invFun := ![1, 3, 0, 2]\n  left_inv := by decide\n  right_inv := by decide\n\ndef CKZRecordPeak.Avoids {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬CKZRecordPeak.Contains CKZRecordPeak.pattern2413 π ∧\n  ¬CKZRecordPeak.Contains CKZRecordPeak.pattern3142 π\n\nabbrev CKZRecordPeak.Avoider (n : ℕ) :=\n  {π : Equiv.Perm (Fin n) // CKZRecordPeak.Avoids π}\n\n/-- A cut with nonempty blocks, with every prefix value below every suffix value. -/\ndef CKZRecordPeak.HasProperDirectCut {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ cut : ℕ, 0 < cut ∧ cut < n ∧\n    ∀ i j : Fin n, i.val < cut → cut ≤ j.val → π i < π j\n\nabbrev CKZRecordPeak.Indecomposable (n : ℕ) :=\n  {π : CKZRecordPeak.Avoider n // ¬CKZRecordPeak.HasProperDirectCut π.val}\n\nabbrev CKZRecordPeak.Decomposable (n : ℕ) :=\n  {π : CKZRecordPeak.Avoider n // CKZRecordPeak.HasProperDirectCut π.val}\n\nnoncomputable def CKZRecordPeak.rmax {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, i < j → π j < π i)).card\n\nnoncomputable def CKZRecordPeak.lmin {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, j < i → π i < π j)).card\n\nnoncomputable def CKZRecordPeak.lmax {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, j < i → π j < π i)).card\n\nnoncomputable def CKZRecordPeak.rmin {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, i < j → π i < π j)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of $\\mathrm{rmax}$ and $\\mathrm{lmin}$ on irreducible separable permutations and $\\mathrm{lmax}$ and $\\mathrm{rmin}$ on reducible separable permutations, let $a(n,k)$ count the permutations of length $n$ with exactly $k$ records of the indicated kind. Chen, Kitaev and Zhang conjecture that for each of these four choices, every $n\\ge 5$ and every nonnegative integer $k$ satisfy\n\n$$\n\\begin{aligned}\na(n,k)&\\le a(n,k+1) &&\\text{if }k<3,\\\\\na(n,k+1)&\\le a(n,k) &&\\text{if }3\\le k,\\\\\na(n,k)&\\le a(n,3) &&\\text{for every }k.\n\\end{aligned}\n$$",
+      "id": "quantifiers-and-monotonicity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 5 ≤ n →\n    (∀ (k : ℕ), k < 3 →\n      irreducibleCount n rmax k ≤ irreducibleCount n rmax (k + 1) ∧\n      irreducibleCount n lmin k ≤ irreducibleCount n lmin (k + 1) ∧\n      reducibleCount n lmax k ≤ reducibleCount n lmax (k + 1) ∧\n      reducibleCount n rmin k ≤ reducibleCount n rmin (k + 1)) ∧\n    (∀ (k : ℕ), 3 ≤ k →\n      irreducibleCount n rmax (k + 1) ≤ irreducibleCount n rmax k ∧\n      irreducibleCount n lmin (k + 1) ≤ irreducibleCount n lmin k ∧\n      reducibleCount n lmax (k + 1) ≤ reducibleCount n lmax k ∧\n      reducibleCount n rmin (k + 1) ≤ reducibleCount n rmin k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n,k)&\\le a(n,3) &&\\text{for every }k.\n\\end{aligned}\n$$\n\n## Source or original work\n\nJoanna N. Chen, Sergey Kitaev and Philip B. Zhang, Distributions of statistics on separable permutations, arXiv:2404.18517v1 (2024). Journal reference: Discrete Applied Mathematics 355 (2024), 169–179, doi:10.1016/j.dam.2024.05.004. arXiv:2404.18517v1, §3, Conjecture 2 and Table 4, p. 17. Definitions of the classes appear on pp. 1–2 (§1 and §1.1) and of the statistics on p. 5 (§1.2).",
+      "id": "peak-conclusion-and-credit",
+      "lean_fragment": "/-- Chen, Kitaev and Zhang, Conjecture 2. The four distributions have a weak peak at three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 5 ≤ n →\n    (∀ (k : ℕ), k < 3 →\n      irreducibleCount n rmax k ≤ irreducibleCount n rmax (k + 1) ∧\n      irreducibleCount n lmin k ≤ irreducibleCount n lmin (k + 1) ∧\n      reducibleCount n lmax k ≤ reducibleCount n lmax (k + 1) ∧\n      reducibleCount n rmin k ≤ reducibleCount n rmin (k + 1)) ∧\n    (∀ (k : ℕ), 3 ≤ k →\n      irreducibleCount n rmax (k + 1) ≤ irreducibleCount n rmax k ∧\n      irreducibleCount n lmin (k + 1) ≤ irreducibleCount n lmin k ∧\n      reducibleCount n lmax (k + 1) ≤ reducibleCount n lmax k ∧\n      reducibleCount n rmin (k + 1) ≤ reducibleCount n rmin k) ∧\n    (∀ (k : ℕ),\n      irreducibleCount n rmax k ≤ irreducibleCount n rmax 3 ∧\n      irreducibleCount n lmin k ≤ irreducibleCount n lmin 3 ∧\n      reducibleCount n lmax k ≤ reducibleCount n lmax 3 ∧\n      reducibleCount n rmin k ≤ reducibleCount n rmin 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b3071f143fd77a8f27bc5b3dd9cff8b587c865c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen bilingual statement formalizes pattern avoidance, proper direct cuts, strict record predicates, all n at least five, every nonnegative k, and the three weak inequalities with peak three.",
+      "credit": "The original conjecture is attributed to Joanna N. Chen, Sergey Kitaev, and Philip B. Zhang at arXiv 2404.18517v1, section 3, Conjecture 2 and Table 4, page 17.",
+      "motivation": "The paper presents Conjecture 2 as a unimodality claim for four record statistics on two separable-permutation classes, so the review must preserve its class assignment and peak direction.",
+      "statement": "For a positive integer $n$, a permutation of $\\{1,\\ldots,n\\}$ is separable if it avoids the classical patterns $2413$ and $3142$. Avoidance means that no four entries in increasing order of position have the same relative order as either pattern. A separable permutation is reducible if it has a cut into a nonempty prefix and a nonempty suffix such that every prefix value is smaller than every suffix value. It is irreducible if it has positive length and has no such cut.\n\nThe statistics $\\mathrm{rmax}$ and $\\mathrm{lmax}$ count entries strictly larger than every entry to their right and left, respectively. The statistics $\\mathrm{rmin}$ and $\\mathrm{lmin}$ count entries strictly smaller than every entry to their right and left, respectively.\n\nFor each of $\\mathrm{rmax}$ and $\\mathrm{lmin}$ on irreducible separable permutations and $\\mathrm{lmax}$ and $\\mathrm{rmin}$ on reducible separable permutations, let $a(n,k)$ count the permutations of length $n$ with exactly $k$ records of the indicated kind. Chen, Kitaev and Zhang conjecture that for each of these four choices, every $n\\ge 5$ and every nonnegative integer $k$ satisfy\n\n$$\n\\begin{aligned}\na(n,k)&\\le a(n,k+1) &&\\text{if }k<3,\\\\\na(n,k+1)&\\le a(n,k) &&\\text{if }3\\le k,\\\\\na(n,k)&\\le a(n,3) &&\\text{for every }k.\n\\end{aligned}\n$$",
+      "title": "Chen–Kitaev–Zhang Conjecture 2 on the peak at three for separable permutation records"
+    },
+    "zh": {
+      "contribution": "冻结的中英文题面明确形式化模式避免、非空直和切分、严格纪录谓词、所有 n≥5、每个非负 k 以及在三处达峰的三个弱不等式。",
+      "credit": "原猜想归于 Joanna N. Chen、Sergey Kitaev 和 Philip B. Zhang，出处为 arXiv:2404.18517v1 第 3 节猜想 2 与表 4 第 17 页。",
+      "motivation": "论文把猜想 2 表述为两类可分排列上四种纪录统计量的单峰性，因此审核必须保留排列类归属、峰值位置和不等式方向。",
+      "statement": "设 $n$ 为正整数。若 $\\{1,\\ldots,n\\}$ 的一个排列避免经典模式 $2413$ 和 $3142$，则称它为可分排列。避免这两个模式，是指任取四个位置递增的项，它们的相对大小次序均不同于这两个模式。若一个可分排列能切成非空的前段和非空的后段，且前段的每个值都小于后段的每个值，则称它为可约排列。长度为正且没有这种切分的可分排列称为不可约排列。\n\n$\\mathrm{rmax}$ 与 $\\mathrm{lmax}$ 分别计数严格大于右侧所有项和严格大于左侧所有项的位置。$\\mathrm{rmin}$ 与 $\\mathrm{lmin}$ 分别计数严格小于右侧所有项和严格小于左侧所有项的位置。\n\n在不可约可分排列上分别取 $\\mathrm{rmax}$、$\\mathrm{lmin}$，在可约可分排列上分别取 $\\mathrm{lmax}$、$\\mathrm{rmin}$。对每组排列类和统计量，令 $a(n,k)$ 为长度等于 $n$ 且该统计量恰等于 $k$ 的排列个数。Chen、Kitaev 和 Zhang 猜想，对上述四组中的每一组、每个 $n\\ge 5$ 和每个非负整数 $k$，都有\n\n$$\n\\begin{aligned}\na(n,k)&\\le a(n,k+1) &&\\text{若 }k<3,\\\\\na(n,k+1)&\\le a(n,k) &&\\text{若 }3\\le k,\\\\\na(n,k)&\\le a(n,3) &&\\text{任意 }k.\n\\end{aligned}\n$$",
+      "title": "Chen–Kitaev–Zhang 关于可分排列四种纪录分布在 3 处达峰的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001540-9584-CKZConjecture2SeparableRecordPeakThree",
+  "review_scope": {
+    "boundary_cases": "The n≥5 hypothesis excludes zero length from the theorem. Empty sides make the record predicate vacuous at an endpoint, while k=0 and k>n have empty fibers as stated in the assumptions.",
+    "correspondence": {
+      "conclusion": "The target has weak increase below three, weak decrease from three onward, and a weak global upper bound by the value at three for all four distributions.",
+      "correspondence": "Each source clause is anchored to a frozen Lean fragment and the bilingual request text. The repaired target changes only documentation wording for zero-based pattern encodings.",
+      "definitions": "The target uses increasing position embeddings for classical patterns 2413 and 3142, a proper direct cut with both blocks nonempty, and four strict record predicates matching the paper definitions.",
+      "hypotheses": "The target quantifies n over natural numbers with 5 ≤ n and k over natural numbers, which is exactly the stated positive-length range and every nonnegative record index.",
+      "reviewer": "site-review-VM26xCx1ZfkrVED0PwiiGrNwhA2bXqw6uMKiJpGdRq0",
+      "scope": "This review covers the frozen README, Target-repair-0966.lean, decoded bilingual publication response, KaTeX render report, and the fixed upstream theorem declaration.",
+      "source_statement": "The quoted Conjecture 2 sentence and Table 4 identify rmax and lmin on irreducible separable permutations, and lmax and rmin on reducible separable permutations, with peak k=3 for n≥5."
+    },
+    "dependencies": "The proof cites the fixed TrureTuring declaration at revision b253d330cf4d798996da941c53ba792e34f46e40 after unfolding the repaired target definitions.",
+    "domains": "Fin n permutations, natural lengths and indices, separable permutations avoiding both classical patterns, and the two direct-sum classes are checked against the source definitions.",
+    "nonvacuity": "For n≥5 the quantified domain is nonempty, and the fixed theorem addresses each four-way count rather than only a vacuous implication or an omitted record statistic.",
+    "preparer": "site-publication-1b3071f143fd77a8f27bc5b3dd9cff8b587c865c",
+    "reviewer": "site-review-VM26xCx1ZfkrVED0PwiiGrNwhA2bXqw6uMKiJpGdRq0",
+    "source_sha256": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc",
+    "target_digest": "b30461366386519c186d01463efb0ec1795da5d637da53c05bb43a3cda6b3b74"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joanna N. Chen",
+      "Sergey Kitaev",
+      "Philip B. Zhang"
+    ],
+    "locator": "arXiv:2404.18517v1, §3, Conjecture 2 and Table 4, p. 17. Definitions of the classes appear on pp. 1–2 (§1 and §1.1) and of the statistics on p. 5 (§1.2).",
+    "path": "README.md",
+    "prior_credit": "Joanna N. Chen, Sergey Kitaev and Philip B. Zhang posed Conjecture 2 in the cited preprint. TrureTuring's fixed Lean declaration proves the three inequalities for all four distributions at every length at least five.",
+    "revision": "1b3071f143fd77a8f27bc5b3dd9cff8b587c865c",
+    "sha256": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc"
+  },
+  "source_digest": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc",
+  "sources": {
+    "README.md": {
+      "sha256": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Classical pattern containment through an increasing choice of positions. -/\ndef CKZRecordPeak.Contains {k n : ℕ} (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- The pattern 2413 in zero-based encoding. -/\ndef CKZRecordPeak.pattern2413 : Equiv.Perm (Fin 4) where\n  toFun := ![1, 3, 0, 2]\n  invFun := ![2, 0, 3, 1]\n  left_inv := by decide\n  right_inv := by decide\n\n/-- The pattern 3142 in zero-based encoding. -/\ndef CKZRecordPeak.pattern3142 : Equiv.Perm (Fin 4) where\n  toFun := ![2, 0, 3, 1]\n  invFun := ![1, 3, 0, 2]\n  left_inv := by decide\n  right_inv := by decide\n\ndef CKZRecordPeak.Avoids {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬CKZRecordPeak.Contains CKZRecordPeak.pattern2413 π ∧\n  ¬CKZRecordPeak.Contains CKZRecordPeak.pattern3142 π\n\nabbrev CKZRecordPeak.Avoider (n : ℕ) :=\n  {π : Equiv.Perm (Fin n) // CKZRecordPeak.Avoids π}\n\n/-- A cut with nonempty blocks, with every prefix value below every suffix value. -/\ndef CKZRecordPeak.HasProperDirectCut {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ cut : ℕ, 0 < cut ∧ cut < n ∧\n    ∀ i j : Fin n, i.val < cut → cut ≤ j.val → π i < π j\n\nabbrev CKZRecordPeak.Indecomposable (n : ℕ) :=\n  {π : CKZRecordPeak.Avoider n // ¬CKZRecordPeak.HasProperDirectCut π.val}\n\nabbrev CKZRecordPeak.Decomposable (n : ℕ) :=\n  {π : CKZRecordPeak.Avoider n // CKZRecordPeak.HasProperDirectCut π.val}\n\nnoncomputable def CKZRecordPeak.rmax {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, i < j → π j < π i)).card\n\nnoncomputable def CKZRecordPeak.lmin {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, j < i → π i < π j)).card\n\nnoncomputable def CKZRecordPeak.lmax {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, j < i → π j < π i)).card\n\nnoncomputable def CKZRecordPeak.rmin {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun i : Fin n => ∀ j : Fin n, i < j → π i < π j)).card\n\n/-- Counts the positive-length irreducible class at exactly k records. -/\nnoncomputable def CKZRecordPeak.irreducibleCount (n : ℕ) (stat : Equiv.Perm (Fin n) → ℕ)\n    (k : ℕ) : ℕ :=\n  if n = 0 then 0 else Nat.card {π : CKZRecordPeak.Indecomposable n // stat π.val.val = k}\n\n/-- Counts the reducible class at exactly k records. -/\nnoncomputable def CKZRecordPeak.reducibleCount (n : ℕ) (stat : Equiv.Perm (Fin n) → ℕ)\n    (k : ℕ) : ℕ :=\n  Nat.card {π : CKZRecordPeak.Decomposable n // stat π.val.val = k}\n\nopen CKZRecordPeak (irreducibleCount reducibleCount rmax lmin lmax rmin) in\n/-- Chen, Kitaev and Zhang, Conjecture 2. The four distributions have a weak peak at three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 5 ≤ n →\n    (∀ (k : ℕ), k < 3 →\n      irreducibleCount n rmax k ≤ irreducibleCount n rmax (k + 1) ∧\n      irreducibleCount n lmin k ≤ irreducibleCount n lmin (k + 1) ∧\n      reducibleCount n lmax k ≤ reducibleCount n lmax (k + 1) ∧\n      reducibleCount n rmin k ≤ reducibleCount n rmin (k + 1)) ∧\n    (∀ (k : ℕ), 3 ≤ k →\n      irreducibleCount n rmax (k + 1) ≤ irreducibleCount n rmax k ∧\n      irreducibleCount n lmin (k + 1) ≤ irreducibleCount n lmin k ∧\n      reducibleCount n lmax (k + 1) ≤ reducibleCount n lmax k ∧\n      reducibleCount n rmin (k + 1) ≤ reducibleCount n rmin k) ∧\n    (∀ (k : ℕ),\n      irreducibleCount n rmax k ≤ irreducibleCount n rmax 3 ∧\n      irreducibleCount n lmin k ≤ irreducibleCount n lmin 3 ∧\n      reducibleCount n lmax k ≤ reducibleCount n lmax 3 ∧\n      reducibleCount n rmin k ≤ reducibleCount n rmin 3)\n",
+    "state": "preparing",
+    "target_digest": "b30461366386519c186d01463efb0ec1795da5d637da53c05bb43a3cda6b3b74"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cut inequalities exclude cut zero and cut n. The irreducible count explicitly returns zero at n=0, while the accepted theorem only assumes n≥5.",
+      "clause": "definitions-and-class-assignment",
+      "conclusion": "The source class assignment is preserved as rmax and lmin on irreducible permutations and lmax and rmin on reducible permutations throughout the target and fixed declaration.",
+      "definitions": "HasProperDirectCut compares every prefix position below cut with every suffix position at or above cut. Indecomposable is the negation and Decomposable is the positive predicate on pattern avoiders.",
+      "dependencies": "The class correspondence is supported by the README source paragraph, Target-repair-0966.lean definitions, source-evidence.md pages 1–2, and the fixed declaration imports.",
+      "hypotheses": "The avoider subtype requires absence of both zero-based encodings [1,3,0,2] and [2,0,3,1], which represent the classical patterns 2413 and 3142.",
+      "nonvacuity": "At every accepted n the permutation type and each count fiber are meaningful finite subtypes, and the universal statement has actual indices k including the peak k=3.",
+      "quantifiers": "The frozen definition quantifies a natural cut and requires 0 < cut < n, exactly encoding two nonempty blocks. The theorem later quantifies every n with 5 ≤ n.",
+      "scope_and_credit": "The class definitions are credited to Chen, Kitaev, and Zhang source pages 1–2. The reviewer found no same-problem record in the public directory or administrative history.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter definitions permit exactly one endpoint record in the relevant direction and cannot count more than n positions. The assumptions correctly record zero fibers for k=0 or k>n.",
+      "clause": "pattern-avoidance-and-records",
+      "conclusion": "rmax, lmin, lmax, and rmin in Lean have the same right-left maxima and minima meanings used by the paper and are attached to the same two classes.",
+      "definitions": "The four predicates use strict comparisons to every position on the indicated side. Vacuous comparison on an empty side counts the endpoint, matching the stated convention.",
+      "dependencies": "The formula audit used the frozen target, decoded publication response, README, source-evidence.md, and formula-render-0899.json. Every listed KaTeX warning array is empty.",
+      "hypotheses": "The pattern values are explicitly zero-based but have the same relative orders as 2413 and 3142. The bilingual statement retains the one-based human-readable pattern names.",
+      "nonvacuity": "For n≥5 each statistic is a natural-valued cardinality on finite permutation subtypes, so the inequalities compare defined counts rather than undefined expressions.",
+      "quantifiers": "The containment predicate quantifies an increasing position embedding and all pattern positions, preserving relative order. Each record count filters all positions in Fin n.",
+      "scope_and_credit": "The statistics are source definitions from Chen, Kitaev, and Zhang section 1.2 page 5. No later author is incorrectly credited for the original definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition k<3 covers k=0,1,2, and 3≤k starts the descending branch at the peak. The successor k+1 is the same unshifted successor in source and Lean.",
+      "clause": "quantifiers-and-monotonicity",
+      "conclusion": "All inequality directions are weak and correctly oriented. The peak is at k=3, and ties remain allowed by ≤ in every displayed relation.",
+      "definitions": "The first block compares k to k+1, the second compares k+1 to k, and the third compares every k to the value at three, with all four statistics repeated in the same order.",
+      "dependencies": "The fixed declaration actual_ckz_conjecture_two has the same three conjuncts at lines 881–897 and Solution.lean invokes it directly after unfolding wishpool_target_prop.",
+      "hypotheses": "The theorem has no hidden upper bound on k, so indices above n remain covered and their zero fibers agree with the assumptions. The threshold is exactly n≥5.",
+      "nonvacuity": "The peak clause supplies the stated modal comparison even where a monotonic branch has zero counts, so the formal proposition expresses the full unimodality claim.",
+      "quantifiers": "The target states ∀ n, 5 ≤ n, then ∀ k with k<3 or 3≤k, and a final ∀ k global comparison. This matches every nonnegative k in the paper.",
+      "scope_and_credit": "The mathematical claim remains registered as the authors’ open conjecture, while the prior-solution role is separately credited to the fixed TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit global clause covers every k, including k=3 and values above n. The source assumptions permit ties and the Lean relations remain non-strict.",
+      "clause": "peak-conclusion-and-credit",
+      "conclusion": "The fixed theorem proves rise below three, decline from three onward, and the global weak maximum at three for all four count functions.",
+      "definitions": "The source and target distinguish original conjecture metadata from the formal proposition and keep the four named distributions in their prescribed class assignments.",
+      "dependencies": "Solution.lean starts with the full upstream SHA and cites D5.S1.Words.Patterns.Separable.RecordAllIndex.actual_ckz_conjecture_two at the fixed revision.",
+      "hypotheses": "The repaired target only changes the doc comments from zero-based notation to zero-based encoding. Executable definitions and proof obligations have the same bytes and digest recorded in the handoff.",
+      "nonvacuity": "The result is a substantive theorem because it identifies a shared peak across four distributions for every length in the stated infinite range.",
+      "quantifiers": "The source quote says the four distributions are unimodal with peak k=3 for n≥5, and the Lean declaration proves the same for every natural n satisfying 5≤n.",
+      "scope_and_credit": "The paper authors are credited as proposers in targetRegistration and the TrureTuring declaration is cited only as a prior formal solution. Conjectures 1 and 3 are recorded as separate independent coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c18e742ce3b16d612cef22b2bed70ee6684e3008599aec200a75bcc83f0cb52",
+  "repository": "lean4human/L4H-20261210-001540-9584-CKZConjecture2SeparableRecordPeakThree",
+  "reviewer_operation": "site-review-VM26xCx1ZfkrVED0PwiiGrNwhA2bXqw6uMKiJpGdRq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review checked the complete source statement, class definitions, record definitions, the n≥5 and nonnegative-k quantifiers, all three displayed inequalities, boundary assumptions, author credit, the independent Conjectures 1 and 3 coordinates, and the fixed upstream declaration. Both bilingual formula sets in formula-render-0899.json have empty warning arrays and parse successfully under KaTeX 0.19.1.",
+  "source_digest": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc",
+  "target_id": "proposition"
+}

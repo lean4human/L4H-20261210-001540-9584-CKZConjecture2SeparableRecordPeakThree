@@ -24,6 +24,30 @@
           "value": "该猜想为两类可分排列上的四种纪录分布确定同一个众数 3，且这一结论对每个符合条件的长度都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The n≥5 hypothesis excludes zero length from the theorem. Empty sides make the record predicate vacuous at an endpoint, while k=0 and k>n have empty fibers as stated in the assumptions.",
+        "correspondence": {
+          "conclusion": "The target has weak increase below three, weak decrease from three onward, and a weak global upper bound by the value at three for all four distributions.",
+          "correspondence": "Each source clause is anchored to a frozen Lean fragment and the bilingual request text. The repaired target changes only documentation wording for zero-based pattern encodings.",
+          "definitions": "The target uses increasing position embeddings for classical patterns 2413 and 3142, a proper direct cut with both blocks nonempty, and four strict record predicates matching the paper definitions.",
+          "hypotheses": "The target quantifies n over natural numbers with 5 ≤ n and k over natural numbers, which is exactly the stated positive-length range and every nonnegative record index.",
+          "reviewer": "site-review-VM26xCx1ZfkrVED0PwiiGrNwhA2bXqw6uMKiJpGdRq0",
+          "scope": "This review covers the frozen README, Target-repair-0966.lean, decoded bilingual publication response, KaTeX render report, and the fixed upstream theorem declaration.",
+          "source_statement": "The quoted Conjecture 2 sentence and Table 4 identify rmax and lmin on irreducible separable permutations, and lmax and rmin on reducible separable permutations, with peak k=3 for n≥5."
+        },
+        "dependencies": "The proof cites the fixed TrureTuring declaration at revision b253d330cf4d798996da941c53ba792e34f46e40 after unfolding the repaired target definitions.",
+        "domains": "Fin n permutations, natural lengths and indices, separable permutations avoiding both classical patterns, and the two direct-sum classes are checked against the source definitions.",
+        "evidence": {
+          "audit_sha256": "22295214ded12af813af629aa8dafe931cd315ab15d570e9896278d2045c6a76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c18e742ce3b16d612cef22b2bed70ee6684e3008599aec200a75bcc83f0cb52"
+        },
+        "nonvacuity": "For n≥5 the quantified domain is nonempty, and the fixed theorem addresses each four-way count rather than only a vacuous implication or an omitted record statistic.",
+        "preparer": "site-publication-1b3071f143fd77a8f27bc5b3dd9cff8b587c865c",
+        "reviewer": "site-review-VM26xCx1ZfkrVED0PwiiGrNwhA2bXqw6uMKiJpGdRq0",
+        "source_sha256": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc",
+        "target_digest": "b30461366386519c186d01463efb0ec1795da5d637da53c05bb43a3cda6b3b74"
+      },
       "source": {
         "authors": [
           "Joanna N. Chen",
@@ -36,7 +60,7 @@
         "revision": "1b3071f143fd77a8f27bc5b3dd9cff8b587c865c",
         "sha256": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b30461366386519c186d01463efb0ec1795da5d637da53c05bb43a3cda6b3b74"
     }
   }
