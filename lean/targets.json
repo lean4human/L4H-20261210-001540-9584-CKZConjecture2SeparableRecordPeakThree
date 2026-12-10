@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001540-9584-CKZConjecture2SeparableRecordPeakThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, a permutation of $\\{1,\\ldots,n\\}$ is separable if it avoids the classical patterns $2413$ and $3142$. Avoidance means that no four entries in increasing order of position have the same relative order as either pattern. A separable permutation is reducible if it has a cut into a nonempty prefix and a nonempty suffix such that every prefix value is smaller than every suffix value. It is irreducible if it has positive length and has no such cut.\n\nThe statistics $\\mathrm{rmax}$ and $\\mathrm{lmax}$ count entries strictly larger than every entry to their right and left, respectively. The statistics $\\mathrm{rmin}$ and $\\mathrm{lmin}$ count entries strictly smaller than every entry to their right and left, respectively.\n\nFor each of $\\mathrm{rmax}$ and $\\mathrm{lmin}$ on irreducible separable permutations and $\\mathrm{lmax}$ and $\\mathrm{rmin}$ on reducible separable permutations, let $a(n,k)$ count the permutations of length $n$ with exactly $k$ records of the indicated kind. Chen, Kitaev and Zhang conjecture that for each of these four choices, every $n\\ge 5$ and every nonnegative integer $k$ satisfy\n\n$$\n\\begin{aligned}\na(n,k)&\\le a(n,k+1) &&\\text{if }k<3,\\\\\na(n,k+1)&\\le a(n,k) &&\\text{if }3\\le k,\\\\\na(n,k)&\\le a(n,3) &&\\text{for every }k.\n\\end{aligned}\n$$",
+          "title": "Chen–Kitaev–Zhang Conjecture 2 on the peak at three for separable permutation records",
+          "value": "The peak at three identifies a common modal record count in four statistics on the two direct-sum classes of separable permutations, uniformly in the length."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。若 $\\{1,\\ldots,n\\}$ 的一个排列避免经典模式 $2413$ 和 $3142$，则称它为可分排列。避免这两个模式，是指任取四个位置递增的项，它们的相对大小次序均不同于这两个模式。若一个可分排列能切成非空的前段和非空的后段，且前段的每个值都小于后段的每个值，则称它为可约排列。长度为正且没有这种切分的可分排列称为不可约排列。\n\n$\\mathrm{rmax}$ 与 $\\mathrm{lmax}$ 分别计数严格大于右侧所有项和严格大于左侧所有项的位置。$\\mathrm{rmin}$ 与 $\\mathrm{lmin}$ 分别计数严格小于右侧所有项和严格小于左侧所有项的位置。\n\n在不可约可分排列上分别取 $\\mathrm{rmax}$、$\\mathrm{lmin}$，在可约可分排列上分别取 $\\mathrm{lmax}$、$\\mathrm{rmin}$。对每组排列类和统计量，令 $a(n,k)$ 为长度等于 $n$ 且该统计量恰等于 $k$ 的排列个数。Chen、Kitaev 和 Zhang 猜想，对上述四组中的每一组、每个 $n\\ge 5$ 和每个非负整数 $k$，都有\n\n$$\n\\begin{aligned}\na(n,k)&\\le a(n,k+1) &&\\text{若 }k<3,\\\\\na(n,k+1)&\\le a(n,k) &&\\text{若 }3\\le k,\\\\\na(n,k)&\\le a(n,3) &&\\text{任意 }k.\n\\end{aligned}\n$$",
+          "title": "Chen–Kitaev–Zhang 关于可分排列四种纪录分布在 3 处达峰的猜想 2",
+          "value": "该猜想为两类可分排列上的四种纪录分布确定同一个众数 3，且这一结论对每个符合条件的长度都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joanna N. Chen",
+          "Sergey Kitaev",
+          "Philip B. Zhang"
+        ],
+        "locator": "arXiv:2404.18517v1, §3, Conjecture 2 and Table 4, p. 17. Definitions of the classes appear on pp. 1–2 (§1 and §1.1) and of the statistics on p. 5 (§1.2).",
+        "path": "README.md",
+        "prior_credit": "Joanna N. Chen, Sergey Kitaev and Philip B. Zhang posed Conjecture 2 in the cited preprint. TrureTuring's fixed Lean declaration proves the three inequalities for all four distributions at every length at least five.",
+        "revision": "1b3071f143fd77a8f27bc5b3dd9cff8b587c865c",
+        "sha256": "9aabe7b27de7cda487b66bc61d36d27fdb716eb09a8d2a00fba37f4537b6d7fc"
+      },
+      "state": "preparing",
+      "target_digest": "b30461366386519c186d01463efb0ec1795da5d637da53c05bb43a3cda6b3b74"
+    }
+  }
 }
